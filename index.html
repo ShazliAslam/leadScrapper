@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08080a" />
+    <meta
+      name="description"
+      content="Shazli Aslam — AI LeadPilot: genuine business discovery, website research, AI qualification and human-approved cold email outreach."
+    />
+    <title>Shazli Aslam — AI LeadPilot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script data-arena-recording="true">(function(){
+"use strict";
+var SK="__arena_rec",RRWEB_CDN="https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.4/dist/rrweb.min.js";
+var MAX_RECORDING_MS=600000,MAX_RRWEB_EVENTS=30000,MAX_INTERACTIONS=5000,MAX_CURSOR_POINTS=10000,recStopped=false;
+var stored=null;try{var raw=sessionStorage.getItem(SK);if(raw)stored=JSON.parse(raw);}catch(ex){}
+var meta=stored?stored.m||null:null,rrwebEvents=stored?stored.r||[]:[],rrwebStarted=false,startTime=stored?stored.st||Date.now():Date.now();
+var interactions=stored?stored.i||[]:[],cursorPath=stored?stored.c||[]:[],lastCursorSample=0,lastScrollSample=0;
+var pageHeight=document.documentElement.scrollHeight;
+var viewport={width:window.innerWidth,height:window.innerHeight};
+function isCapped(){if(recStopped)return true;if(Date.now()-startTime>=MAX_RECORDING_MS){recStopped=true;return true;}return false;}
+function persist(){try{var d=JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime});sessionStorage.setItem(SK,d);}catch(ex){rrwebEvents=rrwebEvents.slice(Math.floor(rrwebEvents.length/2));try{sessionStorage.setItem(SK,JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime}));}catch(ex2){}}}
+setInterval(persist,5000);
+window.addEventListener("resize",function(){viewport={width:window.innerWidth,height:window.innerHeight};pageHeight=document.documentElement.scrollHeight;});
+document.addEventListener("click",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var el=e.target;var tag=el.tagName?el.tagName.toLowerCase():"";var text=(el.textContent||"").trim().substring(0,80);var classes=el.className&&typeof el.className==="string"?el.className.substring(0,120):"";interactions.push({type:"click",t:Date.now()-startTime,x:Math.round(e.clientX),y:Math.round(e.clientY),element:{tag:tag,text:text,classes:classes}});},true);
+window.addEventListener("scroll",function(){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var now=Date.now();if(now-lastScrollSample<200)return;lastScrollSample=now;var scrollY=Math.round(window.scrollY||window.pageYOffset||0);var depthPct=pageHeight>viewport.height?Math.min(100,Math.round(((scrollY+viewport.height)/pageHeight)*100)):100;interactions.push({type:"scroll",t:now-startTime,y:scrollY,depth_pct:depthPct});},{passive:true});
+document.addEventListener("mousemove",function(e){if(isCapped()||cursorPath.length>=MAX_CURSOR_POINTS)return;var now=Date.now();if(now-lastCursorSample<250)return;lastCursorSample=now;cursorPath.push([Math.round(e.clientX),Math.round(e.clientY),now-startTime]);},{passive:true});
+document.addEventListener("keydown",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;interactions.push({type:"keydown",t:Date.now()-startTime,key:e.key});},true);
+function buildAnalytics(){if(!meta)return null;var ph=document.documentElement.scrollHeight;var maxScroll=0,clickElements={},firstClick=null,firstScroll=null,totalDistance=0;for(var i=0;i<interactions.length;i++){var ev=interactions[i];if(ev.type==="scroll"){if(ev.depth_pct>maxScroll)maxScroll=ev.depth_pct;if(!firstScroll)firstScroll=ev.t;}if(ev.type==="click"){if(!firstClick)firstClick=ev.t;var key=ev.element.tag+":"+ev.element.text.substring(0,30);clickElements[key]=true;}}for(var j=1;j<cursorPath.length;j++){var dx=cursorPath[j][0]-cursorPath[j-1][0];var dy=cursorPath[j][1]-cursorPath[j-1][1];totalDistance+=Math.sqrt(dx*dx+dy*dy);}var duration=Date.now()-startTime;var clickHeatmap=[];for(var k=0;k<interactions.length;k++){if(interactions[k].type==="click")clickHeatmap.push([interactions[k].x,interactions[k].y]);}return{generation_id:meta.generationId,tournament_id:meta.tournamentId,started_at:new Date(startTime).toISOString(),ended_at:new Date().toISOString(),duration_ms:duration,viewport:viewport,page_height:ph,interactions:interactions,cursor_path:cursorPath,click_heatmap:clickHeatmap,summary:{total_clicks:clickHeatmap.length,total_scrolls:interactions.filter(function(e){return e.type==="scroll";}).length,max_scroll_depth_pct:maxScroll,unique_elements_clicked:Object.keys(clickElements).length,time_to_first_click_ms:firstClick,time_to_first_scroll_ms:firstScroll,cursor_distance_px:Math.round(totalDistance),active_time_ms:duration}};}
+function loadRrweb(){if(rrwebStarted)return;rrwebStarted=true;var s=document.createElement("script");s.src=RRWEB_CDN;s.onload=function(){var rec=(window.rrweb&&window.rrweb.record)||window.rrwebRecord;if(!rec)return;rec({emit:function(event){if(rrwebEvents.length>=MAX_RRWEB_EVENTS||isCapped())return;rrwebEvents.push(event);}});};s.onerror=function(){};document.head.appendChild(s);}
+window.addEventListener("message",function(e){if(!e.data||typeof e.data.type!=="string")return;if(e.data.type==="arena:init"){if(!meta)startTime=Date.now();meta={generationId:e.data.generationId||e.data.modelId,tournamentId:e.data.tournamentId};persist();loadRrweb();if(e.source)e.source.postMessage({type:"arena:init-ack",generationId:meta.generationId},"*");}if(e.data.type==="arena:flush"){var resp={type:"arena:recording-data",generationId:meta?meta.generationId:null,rrwebEvents:rrwebEvents,analytics:buildAnalytics()};try{sessionStorage.removeItem(SK);}catch(ex){}if(e.source)e.source.postMessage(resp,"*");}});
+loadRrweb();
+})();</script>
+  <script data-arena-views="true">(function(){var isTop=false;try{isTop=window.self===window.top;}catch(e){}if(!isTop)return;window.__ARENA_META={generationId:"minimax-m4-highspeed",tournamentId:"cd297255-4b6e-4d48-8b49-d28a0d7106bc"};var payload={tournamentId:"cd297255-4b6e-4d48-8b49-d28a0d7106bc",modelId:"minimax-m4-highspeed"};try{var r=document.referrer;if(r){var u=new URL(r);payload.referrerDomain=u.hostname;}}catch(e){}try{var vid=null;try{vid=localStorage.getItem('arena_vid');}catch(e){}if(!vid){vid=typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,32);try{localStorage.setItem('arena_vid',vid);}catch(e){}}if(vid)payload.viewerId=vid;}catch(e){}try{fetch("https://www.designarena.ai/api/agon/page-views",{"method":"POST","headers":{"Content-Type":"application/json"},"body":JSON.stringify(payload),"keepalive":true});}catch(e){}})();</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+      <script data-element-picker>/**
+ * Agon Element Picker — injected into the preview iframe.
+ *
+ * Two modes, both driven by postMessage from the parent:
+ *
+ * Inspect mode (click-to-select for AI chat prefill):
+ *   Parent -> iframe:  { type: 'inspect:mode', enabled: true/false }
+ *   iframe -> Parent:  { type: 'element:selected', file, line, column, tag, text, classes, id }
+ *
+ * Edit mode (WYSIWYG text editing):
+ *   Parent -> iframe:  { type: 'arena:edit-mode', enabled: true/false }
+ *   Parent -> iframe:  { type: 'arena:set-text', path, text, index }   (undo/redo)
+ *   iframe -> Parent:  { type: 'arena:text-edit', source: {file,line,col}|null,
+ *                        tag, oldText, newText, domPath, ts }
+ *
+ * Capability handshake (parent shows edit UI only when the build is tagged):
+ *   Parent -> iframe:  { type: 'arena:init', ... }   (already sent for recording)
+ *   iframe -> Parent:  { type: 'arena:edit-capability', textEdit: true, tagged: bool }
+ *
+ * Source locations come from data-source-loc="file:line:col" attributes added
+ * by the vite source-tags plugin (data-agon-source is read as a legacy fallback).
+ */
+(function () {
+  'use strict';
+
+  var SOURCE_ATTR = 'data-source-loc';
+  var LEGACY_SOURCE_ATTR = 'data-agon-source';
+
+  var inspectEnabled = false;
+  var editEnabled = false;
+  var overlay = null;
+  var label = null;
+  var currentTarget = null;
+  var activeEdit = null;
+
+  function getSourceAttr(el) {
+    return el.getAttribute(SOURCE_ATTR) || el.getAttribute(LEGACY_SOURCE_ATTR);
+  }
+
+  function createOverlay() {
+    if (overlay) return;
+
+    overlay = document.createElement('div');
+    overlay.id = '__picker-overlay';
+    overlay.style.cssText = [
+      'position: fixed',
+      'pointer-events: none',
+      'z-index: 2147483647',
+      'border: 2px solid #3b82f6',
+      'background: rgba(59, 130, 246, 0.08)',
+      'transition: all 0.05s ease-out',
+      'display: none',
+      'box-sizing: border-box',
+    ].join(';');
+
+    label = document.createElement('div');
+    label.id = '__picker-label';
+    label.style.cssText = [
+      'position: fixed',
+      'pointer-events: none',
+      'z-index: 2147483647',
+      'background: #1e40af',
+      'color: #fff',
+      'font: 11px/1.4 monospace',
+      'padding: 2px 6px',
+      'border-radius: 3px',
+      'white-space: nowrap',
+      'display: none',
+      'max-width: 400px',
+      'overflow: hidden',
+      'text-overflow: ellipsis',
+    ].join(';');
+
+    document.body.appendChild(overlay);
+    document.body.appendChild(label);
+  }
+
+  function removeOverlay() {
+    if (overlay) { overlay.remove(); overlay = null; }
+    if (label) { label.remove(); label = null; }
+  }
+
+  function isPickerNode(el) {
+    return el === overlay || el === label ||
+      (overlay && overlay.contains(el)) || (label && label.contains(el));
+  }
+
+  function findSourceAttr(el) {
+    while (el && el !== document.body && el !== document.documentElement) {
+      var src = getSourceAttr(el);
+      if (src) return { element: el, source: src };
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function parseSource(sourceStr) {
+    var parts = sourceStr.split(':');
+    if (parts.length < 3) return { file: sourceStr, line: 0, column: 0 };
+    var col = parseInt(parts.pop(), 10);
+    var line = parseInt(parts.pop(), 10);
+    var file = parts.join(':');
+    return { file: file, line: line, column: col };
+  }
+
+  function domPath(el) {
+    var segs = [];
+    while (el && el !== document.body && el.parentElement) {
+      var i = 1;
+      var sib = el;
+      while ((sib = sib.previousElementSibling)) i++;
+      segs.unshift(el.tagName.toLowerCase() + ':nth-child(' + i + ')');
+      el = el.parentElement;
+    }
+    return 'body > ' + segs.join(' > ');
+  }
+
+  function textNodeAtPoint(x, y) {
+    var node = null;
+    if (document.caretPositionFromPoint) {
+      var cp = document.caretPositionFromPoint(x, y);
+      node = cp && cp.offsetNode;
+    } else if (document.caretRangeFromPoint) {
+      var r = document.caretRangeFromPoint(x, y);
+      node = r && r.startContainer;
+    }
+    return node && node.nodeType === Node.TEXT_NODE && node.textContent.trim() ? node : null;
+  }
+
+  function firstDirectTextNode(el) {
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === Node.TEXT_NODE && n.textContent.trim()) return n;
+    }
+    return null;
+  }
+
+  function isTextEditable(el) {
+    if (!el || el.children.length > 0) return false;
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === Node.TEXT_NODE && n.textContent.trim()) return true;
+    }
+    return false;
+  }
+
+  function resolveEditable(target) {
+    var textNode = textNodeAtPoint(0, 0) || null;
+    void textNode;
+    if (!target || isPickerNode(target)) return null;
+    if (isTextEditable(target)) return { kind: 'element', element: target };
+    var direct = firstDirectTextNode(target);
+    if (direct && target.children.length > 0) {
+      return { kind: 'textnode', element: target, textNode: direct };
+    }
+    return null;
+  }
+
+  function beginEdit(target) {
+    if (activeEdit) commitEdit();
+    activeEdit = { element: target, oldText: target.textContent, prevOutline: target.style.outline };
+    target.setAttribute('contenteditable', 'plaintext-only');
+    try { target.setAttribute('contenteditable', 'plaintext-only'); } catch (e) {}
+    if (target.contentEditable !== 'plaintext-only') target.setAttribute('contenteditable', 'true');
+    target.style.outline = '2px solid #10b981';
+    target.style.setProperty('user-select', 'text', 'important');
+    target.focus();
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(target);
+      var sel = window.getSelection();
+      sel.removeRangeAll && sel.removeRangeAll();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  function endEdit() {
+    if (!activeEdit) return;
+    activeEdit.element.removeAttribute('contenteditable');
+    activeEdit.element.style.outline = activeEdit.prevOutline || '';
+    activeEdit = null;
+  }
+
+  function commitEdit() {
+    if (!activeEdit) return;
+    var el = activeEdit.element;
+    var oldText = activeEdit.oldText;
+    var newText = el.textContent;
+    var sourceEl = el;
+    endEdit();
+    if (newText === oldText) return;
+    var src = getSourceAttr(sourceEl);
+    window.parent.postMessage({
+      type: 'arena:text-edit',
+      source: src ? parseSource(src) : null,
+      tag: sourceEl.tagName.toLowerCase(),
+      oldText: oldText,
+      newText: newText,
+      domPath: domPath(sourceEl),
+      ts: Date.now(),
+    }, '*');
+  }
+
+  function enableInspect() {
+    if (inspectEnabled) return;
+    if (editEnabled) disableEdit();
+    inspectEnabled = true;
+    createOverlay();
+    document.addEventListener('mouseover', onMouseOver, true);
+    document.addEventListener('mouseout', onMouseOut, true);
+    document.addEventListener('click', onClick, true);
+    document.body.style.cursor = 'crosshair';
+  }
+
+  function disableInspect() {
+    if (!inspectEnabled) return;
+    inspectEnabled = false;
+    removeOverlay();
+    document.removeEventListener('mouseover', onMouseOver, true);
+    document.removeEventListener('mouseout', onMouseOut, true);
+    document.removeEventListener('click', onClick, true);
+    document.body.style.cursor = '';
+    currentTarget = null;
+  }
+
+  function enableEdit() {
+    if (editEnabled) return;
+    if (inspectEnabled) disableInspect();
+    editEnabled = true;
+    createOverlay();
+    document.addEventListener('mouseover', onMouseOver, true);
+    document.addEventListener('mouseout', onMouseOut, true);
+    document.addEventListener('click', onClick, true);
+    document.body.style.cursor = 'text';
+  }
+
+  function disableEdit() {
+    if (!editEnabled) return;
+    if (activeEdit) commitEdit();
+    editEnabled = false;
+    removeOverlay();
+    document.removeEventListener('mouseover', onMouseOver, true);
+    document.removeEventListener('mouseout', onMouseOut, true);
+    document.removeEventListener('click', onClick, true);
+    document.body.style.cursor = '';
+    currentTarget = null;
+  }
+
+  function onMouseOver(e) {
+    if (!inspectEnabled && !editEnabled) return;
+    var target = e.target;
+    if (isPickerNode(target)) return;
+    if (activeEdit && activeEdit.element === target) return;
+    var rect = target.getBoundingClientRect && target.getBoundingClientRect();
+    if (!rect) return;
+    createOverlay();
+    overlay.style.display = 'block';
+    overlay.style.left = rect.left + 'px';
+    overlay.style.top = rect.top + 'px';
+    overlay.style.width = rect.width + 'px';
+    overlay.style.height = rect.height + 'px';
+    currentTarget = target;
+    if (inspectEnabled) {
+      var found = findSourceAttr(target);
+      overlay.style.borderColor = found ? '#10b981' : '#3b82f6';
+      if (found) {
+        var p = parseSource(found.source);
+        label.textContent = '<' + target.tagName.toLowerCase() + '>  ' + p.file + ':' + p.line;
+        label.style.display = 'block';
+        label.style.left = rect.left + 'px';
+        label.style.top = Math.max(4, rect.top - 22) + 'px';
+      } else {
+        label.style.display = 'none';
+      }
+    } else {
+      overlay.style.borderColor = '#10b981';
+      label.style.display = 'none';
+    }
+  }
+
+  function onMouseOut() {
+    if (overlay) overlay.style.display = 'none';
+    if (label) label.style.display = 'none';
+  }
+
+  function onClick(e) {
+    if (editEnabled) {
+      var target = e.target;
+      if (activeEdit && activeEdit.element === target) return;
+      if (activeEdit) commitEdit();
+      var editable = resolveEditable(target);
+      if (!editable) return;
+      e.preventDefault();
+      e.stopPropagation();
+      beginEdit(editable.element);
+      return;
+    }
+    if (!inspectEnabled) return;
+    var el = e.target;
+    if (isPickerNode(el)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var src = findSourceAttr(el);
+    window.parent.postMessage({
+      type: 'element:selected',
+      tag: el.tagName.toLowerCase(),
+      text: (el.textContent || '').trim().substring(0, 200),
+      classes: el.className && typeof el.className === 'string' ? el.className.substring(0, 300) : '',
+      id: el.id || '',
+      file: src ? parseSource(src.source).file : null,
+      line: src ? parseSource(src.source).line : null,
+      column: src ? parseSource(src.source).column : null,
+    }, '*');
+  }
+
+  function reportCapability() {
+    var tagged = !!document.querySelector('[' + SOURCE_ATTR + '], [' + LEGACY_SOURCE_ATTR + ']');
+    window.parent.postMessage({ type: 'arena:edit-capability', textEdit: true, tagged: tagged }, '*');
+  }
+
+  window.addEventListener('message', function (e) {
+    if (!e.data || typeof e.data.type !== 'string') return;
+    if (e.data.type === 'inspect:mode') { e.data.enabled ? enableInspect() : disableInspect(); }
+    if (e.data.type === 'arena:edit-mode') { e.data.enabled ? enableEdit() : disableEdit(); }
+    if (e.data.type === 'arena:init') reportCapability();
+    if (e.data.type === 'arena:set-text' && e.data.path) {
+      var el = document.querySelector(e.data.path);
+      if (el) el.textContent = e.data.text;
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', reportCapability);
+  } else {
+    reportCapability();
+  }
+})();
+</script>
+  </body>
+</html>
