@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Shazli Aslam — AI LeadPilot
 
 A standalone, working SaaS for **genuine business discovery, website research, AI qualification and human-approved cold email outreach**.
@@ -148,3 +149,6 @@ vercel --prod
 ```
 
 `vercel.json` contains the SPA rewrite (`/((?!api/).*)` → `/index.html`) and the build install command. Serverless functions live in `api/`; shared server modules live in `lib/`.
+=======
+# leadScrapper
+>>>>>>> 474be3756685e96121014fdcc2fd7f609a7e9b66
