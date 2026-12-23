@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Shazli Aslam — AI LeadPilot
 
 A standalone, working SaaS for **genuine business discovery, website research, AI qualification and human-approved cold email outreach**.
