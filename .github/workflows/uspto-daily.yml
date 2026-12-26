@@ -1,0 +1,28 @@
+name: USPTO Daily Lead Ingest
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Daily 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max qualified leads per run (50-100)'
+        required: false
+        default: '75'
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Run USPTO daily batch ingest
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          USPTO_API_KEY: ${{ secrets.USPTO_API_KEY }}
+          DAILY_LEAD_LIMIT: ${{ inputs.limit || '75' }}
+        run: node scripts/uspto_daily_ingest.mjs
