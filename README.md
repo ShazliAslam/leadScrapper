@@ -1,6 +1,6 @@
 # Shazli Aslam — AI LeadPilot
 
-A standalone, working SaaS for **genuine business discovery, website research, AI qualification and human-approved cold email outreach**.
+A standalone, working SaaS for **genuine business discovery, website research, AI qualification and human-approved cold email outreach.
 
 Every number in the dashboard comes from the database and the real integrations. Nothing is simulated: blocked sources are reported as blocked, unconfigured providers are reported as unconfigured, and no lead, email or send is ever fabricated.
 
