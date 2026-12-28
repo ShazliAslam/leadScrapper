@@ -21,8 +21,10 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Run USPTO daily batch ingest
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || secrets.SUPABASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY }}
           USPTO_API_KEY: ${{ secrets.USPTO_API_KEY }}
           DAILY_LEAD_LIMIT: ${{ inputs.limit || '75' }}
         run: node scripts/uspto_daily_ingest.mjs
