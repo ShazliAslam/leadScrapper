@@ -25,6 +25,6 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY }}
-          USPTO_API_KEY: ${{ secrets.USPTO_API_KEY }}
           DAILY_LEAD_LIMIT: ${{ inputs.limit || '75' }}
-        run: node scripts/uspto_daily_ingest.mjs
+          NICHE_KEYWORDS: 'saas,software,ai,agency,ecommerce,dental,clinic,fitness,restaurant,real estate,consulting'
+        run: node scripts/uspto_xml_ingest.mjs
