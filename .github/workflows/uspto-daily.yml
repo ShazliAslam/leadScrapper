@@ -26,5 +26,5 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || secrets.SUPABASE_ANON_KEY }}
           DAILY_LEAD_LIMIT: ${{ inputs.limit || '75' }}
-         NICHE_KEYWORDS: 'kitchen hood,hood cleaning,grease duct,backflow,cross connection,elevator,car rental,auto rental,van hire,fleet,property,real estate,realtor,builder,apartment,dental,dentist,clinic,senior living,assisted living,bakery,cafe,restaurant,salon,barber,beauty,bag,handbag,boutique'
+          NICHE_KEYWORDS: 'kitchen hood,hood cleaning,grease duct,backflow,cross connection,elevator,car rental,auto rental,van hire,fleet,property,real estate,realtor,builder,apartment,dental,dentist,clinic,senior living,assisted living,bakery,cafe,restaurant,salon,barber,beauty,bag,handbag,boutique'
         run: node scripts/uspto_xml_ingest.mjs
