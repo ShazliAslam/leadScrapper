@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import supabase, { nowIso, logActivity } from '../lib/db.js';
 import { findExistingLead, mergeIntoLead, normalizeDomain, normalizeCompany, dedupeKey } from '../lib/dedupe.js';
+import { NICHE_CATALOG } from '../lib/nicheCatalog.js';
 
 const DEFAULT_NICHES = (
   process.env.NICHE_KEYWORDS ||
-  'saas,software,ai,agency,ecommerce,dental,clinic,fitness,restaurant,real estate,consulting'
+  'kitchen hood,hood cleaning,grease duct,backflow,cross connection,elevator,car rental,auto rental,van hire,fleet,property,real estate,realtor,builder,apartment,dental,dentist,clinic,senior living,assisted living,bakery,cafe,restaurant,salon,barber,beauty,bag,handbag,boutique'
 )
   .split(',')
   .map((s) => s.trim().toLowerCase())
@@ -27,6 +28,66 @@ function getTag(block, tag) {
   const re = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'i');
   const m = block.match(re);
   return m ? decodeXml(m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')) : '';
+}
+
+function parseOwnerAndLocation(rawOwner = '', fallback = {}) {
+  const raw = String(rawOwner || '').trim();
+  const [companyPart = '', addressPart = ''] = raw.split(';').map((s) => s.trim());
+
+  const cleanedCompany =
+    companyPart
+      .replace(/\s*\((LIMITED LIABILITY COMPANY|CORPORATION|COMPANY|PARTNERSHIP|INDIVIDUAL|LIMITED CORPORATION|AKTIEBOLAG|SOCIETE A RESPONSABILITE LIMITEE)[^)]*\)/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim() || raw;
+
+  const addrParts = addressPart
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const parsedCountry = addrParts.length > 1 ? addrParts[addrParts.length - 1] : null;
+  const stateZip = addrParts.length > 2 ? addrParts[addrParts.length - 2] : '';
+  const parsedCity = addrParts.length > 3 ? addrParts[addrParts.length - 3] : null;
+
+  const postalMatch = stateZip.match(/\b[A-Z0-9]{3,10}(?:-[A-Z0-9]{3,4})?\b/i);
+  const parsedPostal = postalMatch ? postalMatch[0] : null;
+  const parsedState = stateZip ? stateZip.replace(/\b\d{5}(?:-\d{4})?\b/g, '').trim() || null : null;
+
+  const rawCountry = String(fallback.country || '').trim();
+  const countryIsPlaceholder = !rawCountry || /^uspto\b/i.test(rawCountry);
+
+  return {
+    company_name: cleanedCompany,
+    address: addressPart || fallback.address || null,
+    city: fallback.city || parsedCity || null,
+    state: fallback.state || parsedState || null,
+    postal_code: fallback.postal_code || parsedPostal || null,
+    country: !countryIsPlaceholder ? rawCountry : parsedCountry || 'United States',
+  };
+}
+
+function matchCatalogOffer(text = '', keywords = []) {
+  const hay = `${text} ${keywords.join(' ')}`.toLowerCase();
+
+  for (const entry of NICHE_CATALOG || []) {
+    const terms = [entry.niche, ...(entry.aliases || [])]
+      .map((t) => String(t || '').trim().toLowerCase())
+      .filter(Boolean);
+
+    if (terms.some((t) => hay.includes(t))) {
+      return {
+        recommended_offer: entry.offer || 'Website, Branding & Launch Setup',
+        need_score: Number.isFinite(Number(entry.baseNeed)) ? Number(entry.baseNeed) : 90,
+        matched_niche: entry.niche,
+      };
+    }
+  }
+
+  return {
+    recommended_offer: 'Website, Branding & Launch Setup',
+    need_score: 75,
+    matched_niche: 'general',
+  };
 }
 
 function parseXmlCases(xmlText) {
@@ -51,13 +112,17 @@ function parseXmlCases(xmlText) {
 
     if (!serial || !owner) continue;
 
+    const loc = parseOwnerAndLocation(owner, { city, state, country });
+
     records.push({
       external_id: serial.replace(/\D/g, ''),
-      company_name: owner,
-      mark_name: mark || owner,
-      city: city || null,
-      state: state || null,
-      country,
+      company_name: loc.company_name,
+      mark_name: mark || loc.company_name,
+      address: loc.address,
+      city: loc.city,
+      state: loc.state,
+      postal_code: loc.postal_code,
+      country: loc.country,
       description: `Mark: ${mark || 'N/A'} | Serial: ${serial} | ${description}`.slice(0, 500),
       is1b,
       basis: is1b ? '1(b) Intent-to-Use' : '1(a) / Other',
@@ -102,20 +167,30 @@ function parseCsvCases(csvText) {
   for (let i = 1; i < lines.length; i++) {
     const cols = splitRow(lines[i]);
     const serial = pick(cols, ['serial']).replace(/\D/g, '');
-    const mark = pick(cols, ['word mark', 'mark']);
-    const owner = pick(cols, ['owner', 'applicant', 'party']) || mark;
+    const mark = pick(cols, ['wordmark', 'word mark', 'mark']);
+    const owner = pick(cols, ['ownerfulltext', 'owner', 'applicant', 'party']) || mark;
     const gs = pick(cols, ['goods', 'services', 'description']);
     const basisRaw = pick(cols, ['basis', 'filing']).toLowerCase();
     const is1b = !basisRaw || basisRaw.includes('1b') || basisRaw.includes('1(b)') || basisRaw.includes('intent');
 
     if (!owner) continue;
-    records.push({
-      external_id: serial || `${i}`,
-      company_name: owner,
-      mark_name: mark || owner,
+
+    const loc = parseOwnerAndLocation(owner, {
       city: pick(cols, ['city']) || null,
       state: pick(cols, ['state']) || null,
+      postal_code: pick(cols, ['postal', 'zip']) || null,
       country: pick(cols, ['country']) || 'United States',
+    });
+
+    records.push({
+      external_id: serial || `${i}`,
+      company_name: loc.company_name,
+      mark_name: mark || loc.company_name,
+      address: loc.address,
+      city: loc.city,
+      state: loc.state,
+      postal_code: loc.postal_code,
+      country: loc.country,
       description: `Mark: ${mark || 'N/A'} | Serial: ${serial || 'N/A'} | ${gs}`.slice(0, 500),
       is1b,
       basis: is1b ? '1(b) Intent-to-Use' : '1(a) / Other',
@@ -177,15 +252,20 @@ async function run() {
       continue;
     }
 
+    const catalog = matchCatalogOffer(`${rec.mark_name} ${rec.description}`, niche.matched);
+    const needSignals = Array.from(new Set(['uspto', 'trademark', '1b intent-to-use', ...niche.matched, catalog.matched_niche]));
+
     const candidate = {
       company_name: rec.company_name,
       website: null,
+      address: rec.address,
       city: rec.city,
       state: rec.state,
+      postal_code: rec.postal_code,
       country: rec.country,
       category: `USPTO ${rec.basis}`,
       description: rec.description,
-      keywords: ['uspto', 'trademark', '1b intent-to-use', ...niche.matched],
+      keywords: needSignals,
       source_slug: 'uspto',
       source_name: 'USPTO Trademarks (1(b) / 1(a))',
       source_url: rec.external_id
@@ -204,7 +284,7 @@ async function run() {
 
     const normalizedName = normalizeCompany(candidate.company_name);
     const domain = normalizeDomain(candidate.website);
-    const needScore = Math.min(95, 65 + niche.matched.length * 10);
+    const needScore = Math.min(99, Math.max(catalog.need_score, 65 + niche.matched.length * 5));
 
     const { data: created, error } = await supabase
       .from('leads')
@@ -217,10 +297,13 @@ async function run() {
         country: candidate.country,
         state: candidate.state,
         city: candidate.city,
+        address: candidate.address,
+        postal_code: candidate.postal_code,
         description: candidate.description,
         keywords: candidate.keywords,
+        need_signals: needSignals,
         need_score: needScore,
-        recommended_offer: 'Website, Branding & Launch Setup',
+        recommended_offer: catalog.recommended_offer,
         source_slug: 'uspto',
         source_name: candidate.source_name,
         source_url: candidate.source_url,
@@ -252,7 +335,13 @@ async function run() {
       entityId: created.id,
       action: 'discovered',
       detail: `${created.company_name} ingested from ${inputUsed} (1(b) Intent-to-Use)`,
-      meta: { source: 'uspto', matchedNiches: niche.matched, need_score: needScore },
+      meta: {
+        source: 'uspto',
+        matchedNiches: niche.matched,
+        matchedCatalogNiche: catalog.matched_niche,
+        recommended_offer: catalog.recommended_offer,
+        need_score: needScore,
+      },
     });
   }
 
